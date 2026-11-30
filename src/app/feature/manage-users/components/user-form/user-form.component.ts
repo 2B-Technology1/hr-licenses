@@ -20,7 +20,7 @@ import { SuperAdminRole } from '../../../../core/auth/models/auth.interface';
 import { AuthService } from '../../../../core/auth/services/auth.service';
 import { RoleOption, UserBody } from '../../models/user.interface';
 import { UserService } from '../../services/user.service';
-import { optionalPhoneValidator } from '../../validators/user.validators';
+import { optionalPhoneValidator } from '../../../../shared/validators/phone.validators';
 
 /** Page of `users/add` and `users/edit/:id`. */
 @Component({

@@ -30,6 +30,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { filter, map, Observable, of, switchMap } from 'rxjs';
 import { AppRoutes } from '../../../../core/app-routes';
+import { optionalPhoneValidator } from '../../../../shared/validators/phone.validators';
 import { CompanyLicense, LicenseResumeBody, LicenseState } from '../../models/company-license.interface';
 import { CompanyBody } from '../../models/company.interface';
 import { HrModule } from '../../models/hr-module.interface';
@@ -191,7 +192,7 @@ export class CompanyFormComponent implements OnInit {
         apiUrl: [null],
         contactName: [null],
         contactEmail: [null, strictEmailValidator()],
-        contactPhone: [null],
+        contactPhone: [null, optionalPhoneValidator()],
         notes: [null],
         modules: [[]],
         licenseStartDate: [{ value: null, disabled: editing }, Validators.required],

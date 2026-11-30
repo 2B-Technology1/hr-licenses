@@ -197,6 +197,7 @@
       "contactName": "Contact name",
       "contactEmail": "Contact email",
       "contactPhone": "Contact phone",
+      "contactPhoneHint": "Egyptian or Saudi mobile number, e.g. 01012345678 or +966512345678.",
       "notes": "Notes",
       "modulesTitle": "Modules",
       "modulesHint": "Core is always on. Modules that need other modules select them too.",
