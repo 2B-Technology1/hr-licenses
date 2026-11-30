@@ -166,6 +166,7 @@
     },
     "columns": {
       "company": "الشركة",
+      "contactPhone": "هاتف جهة الاتصال",
       "modules": "الوحدات",
       "licenseStatus": "حالة الترخيص",
       "licenseStart": "بداية الترخيص",

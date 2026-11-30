@@ -113,6 +113,7 @@ export class CompaniesListComponent implements OnInit {
   protected tableConfig: TableConfig = {
     columns: [
       { field: 'name', secondaryField: 'code', header: 'companies.columns.company', type: 'text-and-desc' },
+      { field: 'contactPhone', header: 'companies.columns.contactPhone', type: 'text' },
       {
         field: 'moduleNames',
         header: 'companies.columns.modules',
@@ -195,7 +196,7 @@ export class CompaniesListComponent implements OnInit {
     title: 'companies.empty.title',
     description: 'companies.empty.description',
   };
-  protected readonly skeletonConfig: TableSkeletonConfig = { columns: 6, rows: 6 };
+  protected readonly skeletonConfig: TableSkeletonConfig = { columns: 7, rows: 6 };
 
   protected readonly loading = signal(true);
   protected readonly totalRecords = signal(0);

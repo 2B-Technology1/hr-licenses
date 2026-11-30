@@ -166,6 +166,7 @@
     },
     "columns": {
       "company": "Company",
+      "contactPhone": "Contact phone",
       "modules": "Modules",
       "licenseStatus": "License status",
       "licenseStart": "License start",
