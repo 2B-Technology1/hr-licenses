@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, inject, Injector, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LanguageService, NotificationService } from '@mohammed_a4rf/core-ui';
@@ -28,7 +28,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
-import { filter, map, Observable, of, switchMap } from 'rxjs';
+import { filter, map, Observable, of, skip, switchMap } from 'rxjs';
 import { AppRoutes } from '../../../../core/app-routes';
 import { optionalPhoneValidator } from '../../../../shared/validators/phone.validators';
 import { CompanyLicense, LicenseResumeBody, LicenseState } from '../../models/company-license.interface';
@@ -71,6 +71,7 @@ export class CompanyFormComponent implements OnInit {
   private readonly hrModuleService = inject(HrModuleService);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly notification = inject(NotificationService);
+  private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
 
   /** `null` on the add page. */
@@ -105,6 +106,7 @@ export class CompanyFormComponent implements OnInit {
       this.loadCompany();
       this.loadLicense();
     }
+    this.listenToLanguageChange();
     if (this.readonly) this.form.disable();
   }
 
@@ -264,6 +266,16 @@ export class CompanyFormComponent implements OnInit {
           this.license.set(res.data);
         },
         error: () => {},
+      });
+  }
+
+  /** Module names and the license state come from the API in the selected language. The company is not reloaded, so unsaved edits stay. */
+  private listenToLanguageChange(): void {
+    toObservable(this.language.lang, { injector: this.injector })
+      .pipe(skip(1), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.loadModules();
+        if (this.companyId) this.loadLicense();
       });
   }
 
